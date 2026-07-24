@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PURRP — rides for cats, priced in cabinets</title>
+<style>
+  :root{
+    --ink:#1a1205;
+    --cream:#fef6e4;
+    --amber:#ffb020;
+    --amber-deep:#f08a24;
+    --moss:#2f6b4f;
+    --shadow:rgba(40,24,0,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #ffd98a 0%, var(--cream) 55%);
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    min-height:100%;
+    padding:24px 16px 60px;
+  }
+  .phone{
+    width:390px;
+    max-width:100%;
+    background:var(--cream);
+    border-radius:38px;
+    box-shadow:0 30px 60px var(--shadow), inset 0 0 0 2px rgba(26,18,5,.06);
+    overflow:hidden;
+    position:relative;
+  }
+  .statusbar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 24px 6px;font-size:12px;font-weight:700;letter-spacing:.5px;opacity:.65;
+  }
+  .brand{
+    padding:6px 24px 14px;
+    display:flex;align-items:baseline;gap:10px;
+  }
+  .brand h1{
+    font-size:40px;font-weight:900;letter-spacing:-2px;line-height:1;
+    color:var(--ink);
+  }
+  .brand h1 span{color:var(--amber-deep)}
+  .brand .paw{font-size:26px}
+  .tag{
+    font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;
+    color:var(--moss);
+  }
+  .pitch{
+    margin:2px 22px 18px;
+    padding:16px 18px;
+    background:var(--ink);
+    color:var(--cream);
+    border-radius:20px;
+    font-size:18px;font-weight:800;line-height:1.28;
+    box-shadow:0 12px 24px var(--shadow);
+  }
+  .pitch em{color:var(--amber);font-style:normal}
+
+  /* map */
+  .map{
+    position:relative;height:190px;margin:0 22px;border-radius:22px;overflow:hidden;
+    background:
+      linear-gradient(120deg,#dff0e2,#eaf6ec);
+    box-shadow:inset 0 0 0 2px rgba(47,107,79,.12);
+  }
+  .road{position:absolute;background:#fff;opacity:.85}
+  .r1{top:60px;left:-10%;width:120%;height:14px;transform:rotate(-8deg)}
+  .r2{top:120px;left:-10%;width:120%;height:10px;transform:rotate(6deg)}
+  .r3{top:-10%;left:150px;width:12px;height:120%;transform:rotate(4deg)}
+  .pin{
+    position:absolute;font-size:24px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.2));
+  }
+  .pin.you{left:60px;top:110px}
+  .pin.cat{right:56px;top:44px;animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+  .eta{
+    position:absolute;right:12px;bottom:12px;background:var(--cream);
+    padding:6px 12px;border-radius:14px;font-size:12px;font-weight:800;
+    box-shadow:0 4px 10px var(--shadow);
+  }
+  .eta b{color:var(--amber-deep)}
+
+  /* fare card */
+  .card{
+    margin:16px 22px 0;padding:16px 18px;background:#fff;border-radius:22px;
+    box-shadow:0 10px 22px var(--shadow);
+  }
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .fare{font-size:13px;font-weight:700;opacity:.7}
+  .cabcount{
+    font-size:34px;font-weight:900;letter-spacing:-1px;line-height:1;
+    display:flex;align-items:center;gap:8px;
+  }
+  .cabcount .unit{font-size:13px;font-weight:800;opacity:.55;letter-spacing:.5px}
+  .cabs{margin-top:6px;font-size:22px;letter-spacing:2px;min-height:26px}
+
+  .sliderwrap{margin-top:16px}
+  .sliderwrap label{
+    display:flex;justify-content:space-between;font-size:12px;font-weight:800;
+    text-transform:uppercase;letter-spacing:1px;opacity:.6;margin-bottom:8px;
+  }
+  input[type=range]{
+    -webkit-appearance:none;width:100%;height:12px;border-radius:8px;
+    background:linear-gradient(90deg,var(--amber),var(--amber-deep));outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:30px;height:30px;border-radius:50%;
+    background:var(--ink);border:4px solid var(--cream);cursor:pointer;
+    box-shadow:0 4px 8px var(--shadow);
+  }
+
+  .cta{
+    margin:18px 22px 26px;width:calc(100% - 44px);padding:18px;border:none;
+    border-radius:20px;background:var(--amber-deep);color:#fff;
+    font-size:18px;font-weight:900;letter-spacing:.5px;cursor:pointer;
+    box-shadow:0 12px 22px rgba(240,138,36,.45);
+    transition:transform .08s ease, background .2s;
+  }
+  .cta:active{transform:scale(.97)}
+  .cta.locked{background:var(--moss);box-shadow:0 12px 22px rgba(47,107,79,.4)}
+  .foot{
+    text-align:center;font-size:11px;opacity:.5;padding:0 24px 20px;font-weight:700;
+    letter-spacing:.3px;
+  }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span>😼 4.9 ★ &nbsp; ▮▮▮▯</span></div>
+
+    <div class="brand">
+      <span class="paw">🐾</span>
+      <h1>PURR<span>P</span></h1>
+      <span class="tag">cat rides · cabinet fares</span>
+    </div>
+
+    <div class="pitch">Uber for cats — full feature parity, zero humans, and every fare paid in <em>cabinets</em>.</div>
+
+    <div class="map">
+      <div class="road r1"></div>
+      <div class="road r2"></div>
+      <div class="road r3"></div>
+      <div class="pin you">📍</div>
+      <div class="pin cat">🚕</div>
+      <div class="eta">PurrPool arriving · <b>3 min</b></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="fare">Your fare (cabinet index)</div>
+        <div class="cabcount"><span id="num">3</span><span class="unit">CAB</span></div>
+      </div>
+      <div class="cabs" id="cabs">🗄️🗄️🗄️</div>
+
+      <div class="sliderwrap">
+        <label><span>ride tier</span><span id="tier">Standard Kibble</span></label>
+        <input type="range" id="slider" min="1" max="7" value="3" />
+      </div>
+    </div>
+
+    <button class="cta" id="cta">Summon a Cabinet →</button>
+    <div class="foot">1 CAB ≈ one mid-century oak cabinet · surge in effect near tuna districts</div>
+  </div>
+
+<script>
+  var tiers = [
+    "", "Alley Economy", "Lap Comfort", "Standard Kibble", "Premium Sunbeam",
+    "Executive Perch", "Black Cat Elite", "Nine-Lives XL"
+  ];
+  var slider = document.getElementById('slider');
+  var num = document.getElementById('num');
+  var cabs = document.getElementById('cabs');
+  var tier = document.getElementById('tier');
+  var cta = document.getElementById('cta');
+
+  function render(){
+    var v = +slider.value;
+    num.textContent = v;
+    tier.textContent = tiers[v];
+    cabs.textContent = new Array(v + 1).join('🗄️');
+  }
+  slider.addEventListener('input', render);
+  render();
+
+  cta.addEventListener('click', function(){
+    if(cta.classList.contains('locked')) return;
+    cta.classList.add('locked');
+    cta.textContent = 'Cabinet en route 🐈 ' + slider.value + ' CAB held';
+    setTimeout(function(){
+      cta.classList.remove('locked');
+      cta.textContent = 'Summon a Cabinet →';
+    }, 2600);
+  });
+</script>
+</body>
+</html>
